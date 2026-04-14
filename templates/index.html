@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 🔍 SEARCH BAR -->
+<div class="card p-4 mb-4 shadow-sm">
+    <form method="POST">
+        <div class="row">
+
+            <div class="col-md-3">
+                <input class="form-control" name="title" placeholder="🔍 Job Title">
+            </div>
+
+            <div class="col-md-3">
+                <input class="form-control" name="location" placeholder="📍 Location">
+            </div>
+
+            <div class="col-md-3">
+                <input class="form-control" name="salary" placeholder="💰 Salary">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-primary w-100">Search</button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<!-- 💼 JOB LIST -->
+<div class="row">
+
+    {% for job in jobs %}
+    <div class="col-md-4">
+
+        <div class="card shadow-sm p-3 mb-4 job-card">
+
+            <div class="d-flex align-items-center">
+
+                {% if job[6] %}
+                <img src="/uploads/{{ job[6] }}" width="60" class="me-3">
+                {% endif %}
+
+                <div>
+                    <h5 class="mb-1">{{ job[1] }}</h5>
+                    <p class="text-muted mb-0">{{ job[2] }}</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p>📍 {{ job[3] }}</p>
+            <p>💰 {{ job[4] }}</p>
+
+            <a href="/job/{{ job[0] }}" class="btn btn-outline-primary w-100">
+                View Details
+            </a>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

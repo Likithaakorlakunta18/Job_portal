@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>👨‍💼 Admin Panel</h2>
+
+<h4>Users</h4>
+<ul class="list-group mb-3">
+    {% for u in users %}
+    <li class="list-group-item">{{ u[1] }}</li>
+    {% endfor %}
+</ul>
+
+<h4>Jobs</h4>
+<ul class="list-group mb-3">
+    {% for j in jobs %}
+    <li class="list-group-item">{{ j[1] }} - {{ j[2] }}</li>
+    {% endfor %}
+</ul>
+
+<h4>Applications</h4>
+
+<table class="table table-striped table-hover">
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Job</th>
+        <th>Resume</th>
+    </tr>
+
+    {% for a in applications %}
+    <tr>
+        <td>{{ a[0] }}</td>
+        <td>{{ a[1] }}</td>
+        <td>{{ a[2] }}</td>
+        <td>
+            <a href="/download/{{ a[3] }}" class="btn btn-sm btn-success">
+                Download
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

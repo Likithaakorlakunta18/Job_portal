@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-4 shadow">
+
+    <div class="d-flex align-items-center mb-3">
+
+        {% if job[6] %}
+        <img src="/uploads/{{ job[6] }}" width="80" class="me-3">
+        {% endif %}
+
+        <div>
+            <h2>{{ job[1] }}</h2>
+            <h5 class="text-muted">{{ job[2] }}</h5>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p><b>📍 Location:</b> {{ job[3] }}</p>
+    <p><b>💰 Salary:</b> {{ job[4] }}</p>
+
+    <hr>
+
+    <h4>📄 Job Description</h4>
+    <p style="white-space: pre-line;">{{ job[5] }}</p>
+
+    <hr>
+
+    <a href="/apply/{{ job[0] }}" class="btn btn-success w-100">
+        Apply Now 🚀
+    </a>
+
+</div>
+
+{% endblock %}

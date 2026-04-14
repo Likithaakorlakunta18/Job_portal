@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2>Edit Job</h2>
+
+    <form method="POST">
+
+        <label>Title</label>
+        <input type="text" name="title" value="{{ job[1] }}" class="form-control"><br>
+
+        <label>Company</label>
+        <input type="text" name="company" value="{{ job[2] }}" class="form-control"><br>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ job[3] }}" class="form-control"><br>
+
+        <button class="btn btn-primary">Update</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
